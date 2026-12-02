@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1-DRWM010.mm</title><style>*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:#1a1a1a;background:#fff;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border-bottom:1px solid #d5dbe0;background:#fff}
+h1{font-size:18px;margin:0 8px 0 0}
+button,input{font:inherit;font-size:14px;padding:5px 12px;border:1px solid #b8c4ce;border-radius:6px;background:#fff}
+button{cursor:pointer}
+input{width:280px}
+.hint{margin-left:auto;color:#6b7782;font-size:14px}
+.banner{padding:4px 14px;background:#eef3f8;color:#44525e;font-size:13px}
+#canvas{position:relative;overflow:hidden;background:#f1f3f5;cursor:grab;height:calc(100vh - var(--top,90px))}
+#canvas.drag{cursor:grabbing}
+#view{position:absolute;left:0;top:0;transform-origin:0 0}
+svg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible}
+path{fill:none;stroke:#8a9aa6;stroke-width:1.3}
+.node{position:absolute;width:max-content;max-width:300px;padding:6px 10px;border:1px solid #8aa;border-radius:8px;font-size:16px;line-height:1.25;background:#fff;cursor:pointer;user-select:none}
+.node.root{font-size:26px;font-weight:600;max-width:330px;padding:10px 12px}
+.node.b{font-weight:600;font-size:17px}
+.node.hit{outline:3px solid #f5a623}
+.tg{position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;border:1px solid #6b7782;border-radius:50%;background:#fff;color:#44525e;font-size:12px;line-height:13px;text-align:center}</style></head><body>
+<div class="top"><header>
+<h1>Flash Data Backup DRWM010 (test objectives)</h1>
+<button type="button" id="expand">Expand all</button><button type="button" id="collapse">Collapse all</button>
+<button type="button" id="l1">Level 1</button><button type="button" id="l2">Level 2</button><button type="button" id="l3">Level 3</button>
+<button type="button" id="fit">Fit</button><input id="q" type="search" placeholder="search…">
+<span class="hint">click a node or its circle to fold / unfold · drag = move · wheel = zoom</span>
+</header><div class="banner">Mind map of 1-DRWM010.mm (version 6), read back from the .mm file. The mind map is the document; the work item stays the source of truth.</div></div>
+<div id="canvas"><div id="view"><svg id="edges"></svg><div id="stage"></div></div></div>
+<script>
+const DATA={"t": "Flash Data Backup DRWM010 (test objectives)", "c": [{"t": "Rules \u0026 notes (reference coverage model)", "c": [{"t": "1. One objective verifies one condition or one rule outcome. Start the title with the technique where one applies: 'EP:', 'BVA:', 'State:', 'Rule:', 'Neg:'.", "c": [], "bg": "#fff7c2", "fg": "#4a4a4a"}, {"t": "2. Use exact test data. Steps name the concrete values used (e.g. 'Enter 0', 'Enter 101'), never 'a valid value' or 'an invalid value'.", "c": [], "bg": "#fff7c2", "fg": "#4a4a4a"}, {"t": "3. Every business rule gets at least one positive and one negative objective (rule satisfied / rule violated).", "c": [], "bg": "#fff7c2", "fg": "#4a4a4a"}, {"t": "4. For every state or workflow: each valid transition, and at least one invalid transition that must be rejected.", "c": [], "bg": "#fff7c2", "fg": "#4a4a4a"}, {"t": "5. For every stated limit: minimum, minimum - 1, maximum, maximum + 1, and empty / null where the input can be empty. List the values in the steps.", "c": [], "bg": "#fff7c2", "fg": "#4a4a4a"}, {"t": "6. Negative and error objectives state the exact message or code shown AND the state the system is left in (data kept, rolled back, retried).", "c": [], "bg": "#fff7c2", "fg": "#4a4a4a"}, {"t": "7. Integration objectives name the interface or system and verify both what is sent and what is received (fields, format, order).", "c": [], "bg": "#fff7c2", "fg": "#4a4a4a"}, {"t": "8. Success paths log no errors or warnings; error paths log exactly one error entry with the cause.", "c": [], "bg": "#fff7c2", "fg": "#4a4a4a"}, {"t": "9. A category that does not apply is N/A with a reason tied to the sources. Never fill a category with guesses.", "c": [], "bg": "#fff7c2", "fg": "#4a4a4a"}, {"t": "Technique prefixes (rule 1): Tag the title with the technique the test comes from: EP = Equivalence Partitioning (one sample value per group of inputs that behave the same); BVA = Boundary Value Analysis (values at and just outside a limit); State = state transition (moving from one status to another); Rule = business rule (an 'if X then Y' outcome); Neg = negative test (wrong input or a failure). No tag for plain checks such as 'Cancel button is visible'.", "c": [], "bg": "#fff7c2", "fg": "#4a4a4a"}, {"t": "Equivalence classes: One representative value per valid class and per invalid class; name the class in the verification point.", "c": [], "bg": "#fff7c2", "fg": "#4a4a4a"}, {"t": "Impacted existing features: Taken from parent, related and linked items. Mark as derived with the basis unless a source names the impact.", "c": [], "bg": "#fff7c2", "fg": "#4a4a4a"}, {"t": "Unit-test-only logic: Only internal logic that cannot be observed from outside (calculations, internal branches). Keep it brief; steps are optional.", "c": [], "bg": "#fff7c2", "fg": "#4a4a4a"}, {"t": "Template title: Test design template v2 - technique \u0026 integration oriented", "c": [], "bg": "#fff7c2", "fg": "#4a4a4a"}], "bg": "#fff7c2", "fg": "#4a4a4a", "folded": true, "pos": "right"}, {"t": "Source: Issue 1", "c": [{"t": "v6: Follows the new reference, the FreeMind template test_design_template_v2.mm (same categories and rules as the earlier model; the output is the .mm with its HTML page). T4 now verifies only the MC condition (Procedure 3) and the new T6 the service condition (Procedure 4), because rule 1 asks for one condition per objective. The requirement points, T1, T2, T3, T5, the open questions and the N/A categories are unchanged; their reasons name T6 where they name the failure objectives.", "c": []}], "folded": true, "pos": "left"}, {"t": "Req ID DRWM010 – Flash Data Backup DRWM010", "c": [{"t": "Function description: Flash Data Backup (DRWM010): clicking the Start button of the screen backs up the flash data to a file that the browser saves (YYYYMMDDhhmmss-EPOC-GNC-FLASH.dat); the operation event details also define the behaviour when the GNC is disconnected, the MC is not running or the service is not running.", "c": []}, {"t": "Preconditions", "c": [{"t": "The system is designed for single-user operation and is operated by one person at a time: all objectives are run by one tester.", "c": []}]}, {"t": "Requirement points", "c": [{"t": "R1 Procedure 1: Click the Start button. -\u003e Display the processing dialog.", "c": [{"t": "Covered by: T1", "c": []}], "bg": "#e8f5e1", "fg": "#1f5a1f"}, {"t": "R2 The browser download bar appears at the bottom of the maintenance screen, and a file save confirmation popup (YYYYMMDDhhmmss-EPOC-GNC-FLASH.dat) appears. (YYYYMMDDhhmmss is the backup execution year, month, day, hour, minute, second)", "c": [{"t": "Covered by: T1", "c": []}], "bg": "#e8f5e1", "fg": "#1f5a1f"}, {"t": "R3 Clicking the Cancel button in the save confirmation popup should dismiss the popup.", "c": [{"t": "Covered by: T2", "c": []}], "bg": "#e8f5e1", "fg": "#1f5a1f"}, {"t": "R4 Clicking the Save button in the save confirmation popup should display the file download complete popup.", "c": [{"t": "Covered by: T1", "c": []}], "bg": "#e8f5e1", "fg": "#1f5a1f"}, {"t": "R5 Data file: A file is created in the download folder.", "c": [{"t": "Covered by: T5", "c": []}], "bg": "#e8f5e1", "fg": "#1f5a1f"}, {"t": "R6 Procedure 2: Click the Start button while GNC is disconnected. -\u003e Display the processing dialog. Display \"Failed to communicate with the X-ray system\".", "c": [{"t": "Covered by: T3", "c": []}], "bg": "#e8f5e1", "fg": "#1f5a1f"}, {"t": "R7 Procedure 3: Click the Start button while the MC is not running. -\u003e Display the processing dialog. Transitions to unexpected error screen. (WEB maintenance error screen)", "c": [{"t": "Covered by: T4", "c": []}], "bg": "#e8f5e1", "fg": "#1f5a1f"}, {"t": "R8 Procedure 4: Click the Start button while the service is not running. -\u003e Display the processing dialog. Transitions to unexpected error screen. (WEB maintenance error screen)", "c": [{"t": "Covered by: T6", "c": []}], "bg": "#e8f5e1", "fg": "#1f5a1f"}], "folded": true}, {"t": "Functional Behaviour (2)", "c": [{"t": "Positive / main flow (1)", "c": [{"t": "T1 Backup via the Start button and Save", "c": [], "bg": "#ffffff", "fg": "#0b5394", "size": 1}], "bg": "#eef7fa", "fg": "#1a1a1a"}, {"t": "States \u0026 workflow transitions (1)", "c": [{"t": "T2 State: Cancel in the save confirmation popup", "c": [], "bg": "#ffffff", "fg": "#0b5394", "size": 1}], "bg": "#eef7fa", "fg": "#1a1a1a"}], "bg": "#e0f0f5", "fg": "#1a1a1a", "size": 1}, {"t": "Input \u0026 Data (1)", "c": [{"t": "Data persistence \u0026 integrity (1)", "c": [{"t": "T5 Backup file created in the download folder", "c": [], "bg": "#ffffff", "fg": "#0b5394", "size": 1}], "bg": "#eef7fa", "fg": "#1a1a1a"}], "bg": "#e0f0f5", "fg": "#1a1a1a", "size": 1}, {"t": "Error Handling \u0026 Recovery (3)", "c": [{"t": "Failures \u0026 exceptions (3)", "c": [{"t": "T3 Neg: Start while the GNC is disconnected", "c": [], "bg": "#ffffff", "fg": "#0b5394", "size": 1}, {"t": "T4 Neg: Start while the MC is not running", "c": [], "bg": "#ffffff", "fg": "#0b5394", "size": 1}, {"t": "T6 Neg: Start while the service is not running", "c": [], "bg": "#ffffff", "fg": "#0b5394", "size": 1}], "bg": "#eef7fa", "fg": "#1a1a1a"}], "bg": "#e0f0f5", "fg": "#1a1a1a", "size": 1}, {"t": "Open questions \u0026 contradictions (4)", "c": [{"t": "Q1: What is the result after the processing dialog in the error cases and after the download complete popup in the success case: when and how does the processing dialog close, what is shown after the 'Failed to communicate with the X-ray system' message is dismissed, and what state is the system left in after each failure (Procedures 2, 3 and 4)?", "c": [{"t": "Impact: The end state of the screen after each scenario, and the state the system is left in after each failure, cannot be verified beyond what is stated.", "c": []}], "bg": "#ffe3d6", "fg": "#8a3b12"}, {"t": "Q2: Which browsers and operating systems must the download bar and the save confirmation popup work in? The source names the 'browser download bar' only.", "c": [{"t": "Impact: Compatibility objectives cannot be written.", "c": []}], "bg": "#ffe3d6", "fg": "#8a3b12"}, {"t": "Q3: What must the backup data file contain, and is a file created when Cancel is clicked? The source states only that a file is created in the download folder.", "c": [{"t": "Impact: The content of the backup file and the file state after Cancel cannot be verified.", "c": []}], "bg": "#ffe3d6", "fg": "#8a3b12"}, {"t": "Q4: Which actions must be rejected while the processing dialog or the save confirmation popup is displayed (for example clicking the Start button again), and what must the system do when one is attempted?", "c": [{"t": "Impact: No invalid transition of the backup flow can be verified; the reference asks for at least one invalid transition that must be rejected.", "c": []}], "bg": "#ffe3d6", "fg": "#8a3b12"}], "bg": "#ffe3d6", "fg": "#8a3b12", "folded": true}], "bg": "#a8d1f7", "fg": "#1a1a1a", "size": 1, "pos": "right"}], "bg": "#4f9fe8", "fg": "#ffffff", "size": 1};
+const GX=48,GY=10;
+const canvas=document.getElementById('canvas'),view=document.getElementById('view'),svg=document.getElementById('edges'),box=document.getElementById('stage');
+let uid=0,all=[],scale=1,tx=0,ty=0;
+function prep(n,depth,parent,dir){n.depth=depth;n.parent=parent;n.dir=dir;n.open=depth===0||!n.folded;all.push(n);
+  (n.c||[]).forEach((k,i)=>prep(k,depth+1,n,depth===0?(k.pos==='left'?-1:(k.pos==='right'?1:(i%2?-1:1))):dir));}
+prep(DATA,0,null,1);
+all.forEach(n=>{const d=document.createElement('div');d.className='node'+(n.depth===0?' root':(n.size?' b':''));d.textContent=n.t;
+  if(n.bg)d.style.background=n.bg;if(n.fg)d.style.color=n.fg;
+  if(n.c&&n.c.length&&n.depth>0){const g=document.createElement('span');g.className='tg';d.appendChild(g);n.tg=g;}
+  d.onclick=e=>{if(!moved&&n.c&&n.c.length&&n.depth>0){n.open=!n.open;layout();}};n.el=d;box.appendChild(d);});
+all.forEach(n=>{n.w=n.el.offsetWidth;n.h=n.el.offsetHeight;});
+function sh(n){if(!n.open||!n.c||!n.c.length)return n.h;let t=GY*(n.c.length-1);n.c.forEach(k=>t+=sh(k));return Math.max(n.h,t);}
+function place(n,x,y){const H=sh(n);n.x=n.dir>0?x:x-n.w;n.y=y+(H-n.h)/2;n.show=true;
+  if(n.open&&n.c){let cy=y;const cx=n.dir>0?x+n.w+GX:x-n.w-GX;n.c.forEach(k=>{place(k,cx,cy);cy+=sh(k)+GY;});}}
+function layout(){
+  all.forEach(n=>n.show=false);
+  const R=DATA.c.filter(k=>k.dir>0),L=DATA.c.filter(k=>k.dir<0);
+  const hs=a=>a.reduce((t,k)=>t+sh(k),0)+GY*Math.max(0,a.length-1);
+  DATA.x=0;DATA.y=-DATA.h/2;DATA.show=true;
+  let y=-hs(R)/2;R.forEach(k=>{place(k,DATA.w+GX,y);y+=sh(k)+GY;});
+  y=-hs(L)/2;L.forEach(k=>{place(k,-GX,y);y+=sh(k)+GY;});
+  let d='';
+  all.forEach(n=>{n.el.style.display=n.show?'block':'none';if(!n.show)return;
+    n.el.style.left=n.x+'px';n.el.style.top=n.y+'px';
+    if(n.tg){n.tg.textContent=n.open?'\u2212':'+';n.tg.style.left=n.dir>0?'':'-9px';n.tg.style.right=n.dir>0?'-9px':'';n.tg.style.display='block';}
+    const p=n.parent;if(!p)return;
+    const sd=p.depth===0?n.dir:p.dir,px=sd>0?p.x+p.w:p.x,py=p.y+p.h/2,cx=sd>0?n.x:n.x+n.w,cy=n.y+n.h/2,m=(px+cx)/2;
+    d+='<path d="M'+px+' '+py+'C'+m+' '+py+' '+m+' '+cy+' '+cx+' '+cy+'"/>';});
+  svg.innerHTML=d;
+}
+function apply(){view.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';}
+function fit(){const s=all.filter(n=>n.show);if(!s.length)return;
+  const x0=Math.min(...s.map(n=>n.x))-30,x1=Math.max(...s.map(n=>n.x+n.w))+30,y0=Math.min(...s.map(n=>n.y))-30,y1=Math.max(...s.map(n=>n.y+n.h))+30;
+  scale=Math.min(1,canvas.clientWidth/(x1-x0),canvas.clientHeight/(y1-y0));
+  tx=(canvas.clientWidth-(x1-x0)*scale)/2-x0*scale;ty=(canvas.clientHeight-(y1-y0)*scale)/2-y0*scale;apply();}
+function setLevel(k){all.forEach(n=>{n.open=n.depth<k;});layout();fit();}
+function expandAll(){all.forEach(n=>{n.open=true;});layout();fit();}
+function search(q){q=q.trim().toLowerCase();all.forEach(n=>n.el.classList.remove('hit'));if(!q)return;
+  all.forEach(n=>{if(n.t.toLowerCase().includes(q)){for(let p=n.parent;p;p=p.parent)p.open=true;n.hit=true;}else n.hit=false;});
+  layout();all.forEach(n=>{if(n.hit&&n.show)n.el.classList.add('hit');});}
+let moved=false,drag=null;
+canvas.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,tx,ty};moved=false;};
+window.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(Math.abs(dx)+Math.abs(dy)>3){moved=true;canvas.classList.add('drag');}
+  if(moved){tx=drag.tx+dx;ty=drag.ty+dy;apply();}};
+window.onpointerup=()=>{drag=null;canvas.classList.remove('drag');setTimeout(()=>{moved=false;},0);};
+canvas.onwheel=e=>{e.preventDefault();const r=canvas.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,f=e.deltaY<0?1.1:1/1.1,ns=Math.min(3,Math.max(0.1,scale*f));
+  tx=mx-(mx-tx)*ns/scale;ty=my-(my-ty)*ns/scale;scale=ns;apply();};
+document.getElementById('expand').onclick=expandAll;
+document.getElementById('collapse').onclick=()=>setLevel(1);
+document.getElementById('l1').onclick=()=>setLevel(1);
+document.getElementById('l2').onclick=()=>setLevel(2);
+document.getElementById('l3').onclick=()=>setLevel(3);
+document.getElementById('fit').onclick=fit;
+document.getElementById('q').oninput=e=>search(e.target.value);
+function setTop(){document.documentElement.style.setProperty('--top',document.querySelector('.top').offsetHeight+'px');}
+window.onresize=()=>{setTop();fit();};
+setTop();layout();fit();
+</script>
+</body></html>
